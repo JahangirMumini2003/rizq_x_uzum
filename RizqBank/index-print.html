@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rizq — Landing (PDF)</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css">
+
+<style>
+  @page { size: A4 portrait; margin: 10mm; }
+
+  html, body { background: var(--bg) !important; }
+
+  /* Force background colors and gradients to print */
+  *, *::before, *::after {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+
+  /* Sticky header → static for print */
+  header {
+    position: static !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: transparent !important;
+    border-bottom: 1px solid var(--line) !important;
+  }
+
+  /* Hide CTA + navigation + locale switch in header to save space */
+  header nav,
+  header .rizq-nav,
+  .locale-switch { display: none !important; }
+
+  /* Section spacing tightened */
+  section { padding: 36px 0 !important; break-inside: avoid-page; overflow: visible !important; }
+  .container { padding: 0 16px !important; }
+
+  /* Big visual moments — let them stand alone on a page */
+  section { break-before: page; }
+  main > section:first-of-type { break-before: auto; }
+
+  /* Cards never split */
+  .card, article, form, .tile, .float-tile, .prob-callout { break-inside: avoid; }
+
+  /* Disable transitions and animations */
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  /* Reveal: force in */
+  .reveal { opacity: 1 !important; transform: none !important; }
+  .hl-underline::after { transform: scaleX(1) !important; }
+
+  /* Marquee: clip after first set, no scroll */
+  .marquee { mask-image: none !important; -webkit-mask-image: none !important; overflow: hidden !important; }
+  .marquee-track { animation: none !important; transform: none !important; flex-wrap: wrap !important; gap: 24px !important; justify-content: center; }
+
+  /* Halo: keep visible but stop animation */
+  .halo::after { animation: none !important; }
+
+  /* No hover artefacts */
+  a:hover, button:hover { background: transparent !important; transform: none !important; }
+  .tile:hover { transform: none !important; }
+
+  /* Soften heavy box-shadows so they don't smudge in PDF */
+  .card, .tile { box-shadow: 0 1px 4px rgba(0,0,0,0.06) !important; }
+
+  /* Hide the floating tiles in hero — they overflow on portrait pages */
+  .float-tile { display: none !important; }
+
+  /* Hero: cap min-height and disable mesh background to keep page light */
+  main > section:first-of-type > div:first-of-type { min-height: 0 !important; }
+
+  /* Form: hide submit button background visually for less noise */
+  form button[type="submit"] { display: none !important; }
+
+  /* Force FAQ items open via CSS — they'll already be rendered if open in state */
+  .faq-grid { display: grid !important; }
+
+  /* Make page background calm */
+  .mesh-light { background-image: none !important; background-color: var(--bg) !important; }
+  .mesh { background-image: none !important; background-color: var(--bg-deep) !important; }
+
+  /* Sticky FAQ left col can sit static */
+  .sec-head[style*="sticky"] { position: static !important; }
+</style>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<div id="root"></div>
+
+<script type="text/babel" src="ui.jsx"></script>
+<script type="text/babel" src="mockups.jsx"></script>
+<script type="text/babel" src="sections-a.jsx"></script>
+<script type="text/babel" src="sections-b.jsx"></script>
+<script type="text/babel" src="sections-c.jsx"></script>
+<script type="text/babel" src="app.jsx"></script>
+
+<script type="text/babel">
+  (async () => {
+    try { await document.fonts.ready; } catch (e) {}
+    // Wait for React to render all sections
+    await new Promise(r => setTimeout(r, 1800));
+    window.print();
+  })();
+</script>
+
+</body>
+</html>
